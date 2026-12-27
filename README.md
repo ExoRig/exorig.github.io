@@ -4,6 +4,6 @@ A free guitar rig host for Mac (Apple Silicon, macOS 13 or later), made by Matti
 
 **Website and manual:** https://exorig.github.io
 
-ExoRig is free but not open source: this repository holds the website and, soon, the downloads. Bugs and ideas are welcome in [Issues](https://github.com/ExoRig/exorig.github.io/issues).
+ExoRig is free but not open source: this repository holds the website and the [downloads](https://github.com/ExoRig/exorig.github.io/releases). Bugs and ideas are welcome in [Issues](https://github.com/ExoRig/exorig.github.io/issues).
 
 If ExoRig is useful to you, you can [support it on Ko-fi](https://ko-fi.com/mattiapanciroli).
