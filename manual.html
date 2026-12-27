@@ -99,7 +99,7 @@
 <p>A row of up to <strong>12 slots</strong>, centred. When the blocks don't fit in the window the row scrolls sideways: trackpad or mouse wheel, or drag a block towards an edge. The signal flows left to right. A new chain is a single dot in the middle; there is always a dot after the last block.</p>
 <h3 id="adding-a-plugin">Adding a plugin</h3>
 <ul>
-<li>Click a dot (it turns into a <strong>+</strong> under the mouse) → <strong>Insert effect here</strong>. A menu shows <strong>Favorites</strong>, <strong>Recent</strong>, <strong>Built-in</strong> (ExoRig's own modules) and <strong>All plugins</strong> (grouped by manufacturer). <strong>Browse and scan plugins…</strong> opens the full browser.</li>
+<li>Click a dot (it turns into a <strong>+</strong> under the mouse) → <strong>Insert effect here</strong>. A menu shows <strong>Favorites</strong>, <strong>Recent</strong>, <strong>Built-in</strong> (ExoRig's own modules) and <strong>All plugins</strong> (grouped by manufacturer), each with its format (VST3 or AU) on the right. Once loaded, the format is in the tooltip of the block. <strong>Browse and scan plugins…</strong> opens the full browser.</li>
 <li>Or drag a <code>.vst3</code> / <code>.component</code> file from Finder onto a dot or between two blocks (onto a block, it replaces it).</li>
 <li>There is a dot before, between and after the blocks: the new one goes right there. In a split, an empty lane has a dot too, and the two ends of each lane show a <strong>+</strong> when the mouse is over them.</li>
 <li><strong>Insert empty slot</strong>, in the same menus, adds a slot without a plugin; <strong>Remove this empty slot</strong> takes it away. Empty slots after the last block are not saved in the preset.</li>
@@ -171,7 +171,7 @@
 <li><strong>"⋯" menu</strong> — the block menu of <a href="#6-signal-chain">§6</a> plus:
 <ul>
 <li><strong>View → Natural size</strong>: the plugin at its own size (scroll if it doesn't fit);</li>
-<li><strong>View → Fill available space</strong> <em>(default)</em>: a resizable plugin is enlarged to fill the panel, keeping its proportions. Plugins with a fixed size always use Natural size. The choice is remembered per plugin. The built-in blocks grow up to 200%, here or by dragging their bottom right corner;</li>
+<li><strong>View → Fill available space</strong> <em>(default)</em>: a resizable plugin is enlarged to fill the panel, keeping its proportions. Plugins with a fixed size always use Natural size, and so do Audio Units: they only change size from their own corner or menu, so if one gets bigger than the panel scroll bars appear. When a plugin comes in both formats, the VST3 is the one that fits itself to the window. The choice is remembered per plugin. The built-in blocks grow up to 200%, here or by dragging their bottom right corner;</li>
 <li><strong>Open in window</strong>: separate floating window, with the strip of controls on top (you can open several side by side). Close it to have the plugin back in the panel;</li>
 <li><strong>Fit window to plugin</strong>: resizes the main window around the plugin.</li>
 </ul></li>
@@ -301,8 +301,9 @@
 <h2 id="16-plugin-browser-and-scanning">16. Plugin browser and scanning</h2>
 <p>Open it from a dot → <strong>Insert effect here</strong> → <strong>Browse and scan plugins…</strong>.</p>
 <ul>
-<li>Search by name or manufacturer; filters <strong>All</strong> / <strong>Favorites</strong> / <strong>Recent</strong>; columns name, manufacturer, format (VST3 / AudioUnit); click the <strong>star</strong> to add a favourite.</li>
+<li>Search by name or manufacturer; filters <strong>All</strong> / <strong>Favorites</strong> / <strong>Recent</strong>; columns name, manufacturer, format (VST3 / AU / Built-in); click the <strong>star</strong> to add a favourite.</li>
 <li><strong>Scan</strong> — scans the system plugin folders again: adds new plugins, <strong>removes uninstalled ones</strong>, retries plugins that failed.</li>
+<li>Menu <strong>ExoRig → Hide Audio Units</strong> leaves the AU plugins out of the menus and of this window, handy when you have the same plugins as VST3 too. Presets that use them keep working.</li>
 <li><strong>Add file…</strong> — load a single <code>.vst3</code> / <code>.component</code> from any folder.</li>
 <li>Plugins that fail to load are shown in <strong>red</strong>.</li>
 <li>Scanning runs in a separate process: a broken plugin cannot crash ExoRig.</li>
