@@ -271,11 +271,11 @@
 </ul>
 <p>Tempo, time signature and click level belong to the app, not to the preset: they stay the same when you change preset and when you reopen ExoRig.</p>
 <h2 id="14-presets">14. Presets</h2>
-<p>A preset (<code>.ghpreset</code> file) stores the <strong>whole rig</strong>: every slot with its plugin and all its settings, gains, names, bypass, MIDI switches, splits and lane mixers, whether the chain is shown, IN/OUT, global modules. Metronome and tuner settings are not included: they belong to the app.</p>
+<p>A preset (<code>.exorig</code> file) stores the <strong>whole rig</strong>: every slot with its plugin and all its settings, gains, names, bypass, MIDI switches, splits and lane mixers, whether the chain is shown, IN/OUT, global modules. Metronome and tuner settings are not included: they belong to the app.</p>
 <ul>
 <li><strong>Preset bar</strong>: <strong>◀ / ▶</strong> previous / next preset; the name opens the list (search, a pencil to rename a preset when the mouse is over it, favourite star, <strong>New</strong>, <strong>Import</strong>, <strong>Export</strong>); <strong>Save</strong> (⌘S); <strong>Save as…</strong>.</li>
 <li><strong>Unsaved changes</strong>: an asterisk after the name and a highlighted Save button. The settings inside the built-in blocks count too, except the Volume and Wah pedals, which you play. In an external plugin, turning a knob counts; loading a file or a preset inside it counts only if the plugin tells the host. Either way everything is saved with the preset.</li>
-<li><strong>Open a preset file</strong>: drag a <code>.ghpreset</code> onto the window, or <strong>Import</strong> it.</li>
+<li><strong>Open a preset file</strong>: drag a <code>.exorig</code> onto the window, or <strong>Import</strong> it.</li>
 <li><strong>Share a preset</strong> with a friend: <strong>Export</strong> it and send the file. They need the same plugins installed; missing ones appear as red slots (see <a href="#missing-plugins">§6</a>).</li>
 <li>The last session is restored when you start the app.</li>
 </ul>
@@ -368,8 +368,8 @@
 <div class="table"><table>
 <thead><tr><th>File / folder</th><th>Content</th></tr></thead>
 <tbody>
-<tr><td><code>Presets/</code></td><td>Your presets (<code>.ghpreset</code>) and the favourites list</td></tr>
-<tr><td><code>LastSession.ghpreset</code></td><td>The session restored at start</td></tr>
+<tr><td><code>Presets/</code></td><td>Your presets (<code>.exorig</code>) and the favourites list</td></tr>
+<tr><td><code>LastSession.exorig</code></td><td>The session restored at start</td></tr>
 <tr><td><code>MidiMappings.xml</code></td><td>MIDI assignments</td></tr>
 <tr><td><code>AudioDeviceSettings.xml</code></td><td>Audio device, sample rate, buffer</td></tr>
 <tr><td><code>Settings.xml</code></td><td>App preferences (tuner view, normalize target, calibration, chatbot access…)</td></tr>
