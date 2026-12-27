@@ -66,3 +66,5 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .toc summary{margin:0}.toc[open] summary{margin-bottom:8px}}
 .btn.off{opacity:.55;cursor:default;pointer-events:none}
 [hidden]{display:none!important}
+.trust{margin-top:24px;padding:28px}.trust div{margin-bottom:22px}.trust ol,.trust ul{margin:10px 0 0;padding-left:22px;color:var(--muted);font-size:15px}.trust li{margin:4px 0}.trust b{color:var(--text)}.trust code{overflow-wrap:anywhere}
+.license{max-width:760px;padding:56px 24px}.license pre{white-space:pre-wrap;font:15px/1.6 inherit;font-family:inherit;color:var(--muted)}

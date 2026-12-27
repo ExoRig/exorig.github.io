@@ -105,7 +105,20 @@
     <div class="card soon"><h3>Windows</h3><p>Planned.</p></div>
     <div class="card soon"><h3>CLAP</h3><p>Planned.</p></div>
   </div>
-  <p class="note" data-needs-download>The beta isn't notarized by Apple yet: try to open it once, then go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.</p>
+  <div class="card trust">
+    <div data-needs="downloadUrl"><h3>"Apple could not verify…"</h3>
+    <p>That warning is expected. Apple only checks apps from paying developers ($99 a year), and ExoRig isn't there yet: it's the first thing donations will pay for. To open it:</p>
+    <ol><li>Try to open ExoRig once and close the warning.</li>
+    <li>Go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
+    <li>That's it: from then on it opens normally.</li></ol></div>
+    <h3>Why you can trust it</h3>
+    <ul><li>It's made by one person, who signs with a real name: <b>Mattia Panciroli</b>.</li>
+    <li>It has no account, no ads and no tracking, and it sends nothing over the internet.</li>
+    <li>It asks for the microphone because that's what macOS calls every audio input, your guitar included.</li>
+    <li>Chatbot control is off until you turn it on.</li>
+    <li data-needs="virusTotalUrl">Dozens of antivirus engines have checked this very file: <a data-site="virusTotalUrl" data-attr="href" href="#">see the VirusTotal report</a>.</li>
+    <li data-needs="sha256">SHA-256 of the zip, to check that your copy is intact: <code data-site="sha256"></code></li></ul>
+  </div>
 </div></section>
 
 <section id="manual"><div class="wrap">
@@ -116,7 +129,7 @@
 </main>
 
 <footer><div class="wrap">
-  <span>© 2026 Mattia Panciroli</span>
+  <span>© 2026 Mattia Panciroli · <a href="license.html">License</a> · VST is a trademark of Steinberg Media Technologies GmbH</span>
   <span><a data-site="kofi" data-attr="href" href="#">Ko-fi</a> · ExoRig sends nothing over the internet.</span>
 </div></footer>
 <script src="config.js"></script><script src="main.js"></script>

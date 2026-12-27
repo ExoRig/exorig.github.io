@@ -8,5 +8,5 @@ if (!S.downloadUrl) {
   document.querySelectorAll('[data-site="downloadUrl"]').forEach(el => {
     el.textContent = "Coming soon"; el.removeAttribute("href"); el.classList.add("off");
   });
-  document.querySelectorAll("[data-needs-download]").forEach(el => el.hidden = true);
 }
+document.querySelectorAll("[data-needs]").forEach(el => el.hidden = !S[el.dataset.needs]);
