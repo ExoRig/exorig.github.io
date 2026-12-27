@@ -101,7 +101,7 @@
 <ul>
 <li>Click a dot (it turns into a <strong>+</strong> under the mouse) → <strong>Insert effect here</strong>. A menu shows <strong>Favorites</strong>, <strong>Recent</strong>, <strong>Built-in</strong> (ExoRig's own modules) and <strong>All plugins</strong> (grouped by manufacturer), each with its format (VST3 or AU) on the right. Once loaded, the format is in the tooltip of the block. <strong>Browse and scan plugins…</strong> opens the full browser.</li>
 <li>Or drag a <code>.vst3</code> / <code>.component</code> file from Finder onto a dot or between two blocks (onto a block, it replaces it).</li>
-<li>There is a dot before, between and after the blocks: the new one goes right there. In a split, an empty lane has a dot too, and the two ends of each lane show a <strong>+</strong> when the mouse is over them.</li>
+<li>There is a dot before, between and after the blocks: the new one goes right there. In a split, an empty lane has a dot too, and the first and last block of each lane show a <strong>+</strong> at their side when the mouse is over them: click it to insert before or after.</li>
 <li><strong>Insert empty slot</strong>, in the same menus, adds a slot without a plugin; <strong>Remove this empty slot</strong> takes it away. Empty slots after the last block are not saved in the preset.</li>
 <li>If you have copied a block, the same menu also offers <strong>Paste "…"</strong>.</li>
 </ul>
@@ -109,12 +109,12 @@
 <ul>
 <li><strong>Drag &amp; drop</strong> a block onto an empty slot to move it, onto another block to swap them, or between two blocks to insert it there (a cyan bar shows the place). This also works inside and between the lanes of a split. Hold <strong>Option</strong> to copy instead of moving.</li>
 <li>When you change the order of the blocks while playing, the sound fades out and back in for an instant, so that you hear no click.</li>
-<li>A column closes by itself when its last block leaves.</li>
+<li>A column closes by itself when its last block leaves. In a split, when a block is deleted or moved to another lane and every lane has an empty place left, the blocks close up and the split gets one column narrower.</li>
 <li><strong>Click</strong> a block to show its editor in the plugin panel below.</li>
 <li><strong>Right-click</strong> a block (or the "⋯" menu of the panel) for:
 <ul>
 <li><strong>Bypass</strong> / <strong>Enable</strong> — a bypassed block lets the audio through untouched;</li>
-<li><strong>Copy</strong>, <strong>Paste "…"</strong> (copies the plugin <em>with all its settings</em>), <strong>Duplicate</strong>;</li>
+<li><strong>Copy</strong>, <strong>Paste "…"</strong> (the plugin <em>with all its settings</em>, right after this block), <strong>Duplicate</strong> (a copy right after it), <strong>Duplicate in parallel</strong> (a copy that plays next to it, in another lane: it opens a split, or uses an empty lane or adds one, up to four. The volume stays the same, and you hear the difference when you change one of the two);</li>
 <li><strong>Rename…</strong> — your own name for the block;</li>
 <li><strong>Delete</strong>;</li>
 <li><strong>Open in window</strong> — the editor in a separate floating window;</li>
@@ -126,7 +126,7 @@
 <h3 id="mono-blocks">Mono blocks</h3>
 <p><strong>MONO</strong> under a block's name means that only one channel comes out of it: the plugin has a single output, or you chose <strong>Force mono</strong>. A stereo sound that reaches it is mono from there on. A plugin with two outputs that carry the same sound is not marked: the host can't know it.</p>
 <h3 id="undo-and-redo">Undo and redo</h3>
-<p><strong>⌘Z</strong> / <strong>⇧⌘Z</strong>, or the two arrows in the preset bar (hover them to see which change they act on), cover the changes to the chain: blocks added, removed, moved, replaced, renamed or bypassed, their IN/OUT, calibration, channel mode and MIDI switch, splits, lanes and lane mixers. A whole drag counts as one step.</p>
+<p><strong>⌘Z</strong> / <strong>⇧⌘Z</strong>, or the two arrows in the preset bar (hover them to see which change they act on), cover the changes to the chain: blocks added, removed, moved, replaced, renamed or bypassed, their IN/OUT, calibration, channel mode and MIDI switch, splits, lanes and lane mixers (the keys work with the lane mixer open too). A whole drag counts as one step.</p>
 <ul>
 <li>A removed plugin is loaded again with the settings it had; the other plugins keep playing and are not reloaded.</li>
 <li><strong>Knobs inside a plugin are not covered</strong>: use the plugin's own undo, if it has one. A MIDI footswitch bypass is not a step either.</li>
@@ -184,18 +184,19 @@
 <li><strong>Mixer icon</strong> (where the lanes join): click it for the <strong>lane mixer</strong>, right-click for <strong>Remove split</strong>; drag it to move the merge. The dot right after it opens another split.</li>
 <li>Dragging never deletes blocks: it stops before them. A menu item that removes blocks says how many. <strong>Remove split</strong> keeps one block per column: lane A's or, if empty, the next lane's.</li>
 <li><strong>Latency is aligned automatically</strong>: the lanes of each split stay sample-aligned even with plugins of different latency (no comb filtering).</li>
-<li><strong>Lane mixer</strong>, for each lane: <strong>level</strong> (fader, drag up/down), <strong>pan</strong>, <strong>mute</strong>, <strong>phase invert</strong>, <strong>stereo / mono</strong>, with meters. New lanes start in the centre, with the faders lowered (−6 dB with 2 lanes, −9.5 with 3, −12 with 4) so that opening a split doesn't change the volume. If you change the number of lanes before touching levels and pans, they follow; if you touched them, yours stay.</li>
+<li><strong>Lane mixer</strong>, for each lane: <strong>level</strong> (fader, drag up/down; <strong>double-click</strong> to type it, <strong>Alt + click</strong> = 0 dB), <strong>pan</strong>, <strong>mute</strong>, <strong>phase invert</strong>, <strong>stereo / mono</strong>, with meters. New lanes start in the centre, with the faders lowered (−6 dB with 2 lanes, −9.5 with 3, −12 with 4) so that opening a split doesn't change the volume. If you change the number of lanes before touching levels and pans, they follow; if you touched them, yours stay.</li>
 </ul>
 <h2 id="9-input-and-output">9. Input and output</h2>
 <h3 id="meters">Meters</h3>
-<p>Stereo <strong>IN</strong> meter at the left end of the chain, <strong>OUT</strong> meter at the right end (at the two ends of the preset bar when the chain is hidden). Both go from green to yellow to red, with different scales:</p>
+<p>Stereo <strong>IN</strong> meter at the left end of the chain, <strong>OUT</strong> meter at the right end (at the two ends of the preset bar when the chain is hidden). Both shade from green to yellow to red, with different scales:</p>
 <ul>
-<li><strong>IN</strong> shows the top 48 dB: yellow from −12 dB, red from −3 dB. Hard strumming may touch the yellow; if it reaches the red, lower the gain on the interface. The meter includes the <strong>IN</strong> gain next to it.</li>
-<li><strong>OUT</strong> shows the top 36 dB: yellow from −6 dB, red from −2 dB, just before the safety limiter.</li>
+<li><strong>IN</strong> shows the top 48 dB: full yellow at −12 dB, full red from −3 dB. Hard strumming may touch the yellow; if it reaches the red, lower the gain on the interface. The meter includes the <strong>IN</strong> gain next to it.</li>
+<li><strong>OUT</strong> shows the top 36 dB: full yellow at −6 dB, full red from −2 dB, just before the safety limiter.</li>
 </ul>
 <h3 id="in-and-out-boxes">IN and OUT boxes</h3>
 <ul>
-<li><strong>Gain</strong> — press and move the mouse up/down: the value follows the mouse. The pointer hides while you drag, so the edge of the screen does not stop you. Or use the mouse wheel (0.5 dB per notch). <strong>Shift</strong> = fine, <strong>Alt + click</strong> = 0 dB, <strong>double-click</strong> to type a value. The other gains and the BPM work the same way.</li>
+<li><strong>Gain</strong> — press and move the mouse up/down: the value follows the mouse. The pointer hides while you drag, so the edge of the screen does not stop you. Or use the mouse wheel (0.5 dB per notch). <strong>Shift</strong> = fine, <strong>double-click</strong> to type a value, <strong>Alt + click</strong> = 0 dB. All the way down is <strong>-inf</strong>, silence: with <strong>OUT</strong> there you silence whatever is ringing, also a delay that feeds itself, which muting the input can't do. The other gains work the same way.</li>
+<li><strong>IN</strong> and <strong>OUT</strong> (the words in the boxes) — click to mute: the word turns red. Another click brings the sound back at the same level. <strong>IN</strong> mutes what enters the chain: delay and reverb tails ring out naturally, and the IN meter and the tuner still see the guitar. <strong>OUT</strong> silences everything at once.</li>
 <li><strong>Routing</strong> (rings icon):
 <ul>
 <li><strong>Stereo</strong>;</li>
@@ -204,7 +205,7 @@
 <li><strong>Mono from Right</strong>.</li>
 </ul>
 <p>On a typical interface the guitar is on input 1 = left: if you hear the guitar only on one side, set the IN routing to <strong>Mono from Left</strong>.</p></li>
-<li><strong>MUTE</strong> (IN box) — mutes the input of the chain. Delay and reverb tails ring out naturally. The IN meter and the tuner still see the guitar.</li>
+<li><strong>CAL</strong> (IN box) — turns the <a href="#input-calibration-experimental">input calibration</a> on (cyan) or off, to hear the difference. The first time it opens <strong>Audio &amp; MIDI</strong> to choose your interface; right-click to choose another.</li>
 </ul>
 <p>Gain and routing are saved in the preset.</p>
 <h2 id="10-levels-norm-safety-limiter-calibration">10. Levels: NORM, safety limiter, calibration</h2>
@@ -224,7 +225,7 @@
 <h3 id="input-calibration-experimental">Input calibration (experimental)</h3>
 <p>Many amp sims are designed for a specific input level: a guitar that is too weak or too hot changes how much they distort. Calibration adds the right gain before each recognised amp sim, based on your interface.</p>
 <ol>
-<li>Open <strong>Audio &amp; MIDI</strong> (click the CPU box), section <strong>INPUT CALIBRATION</strong>. Choose your interface from the list (57 models), or <strong>Custom (enter dBu)</strong> and type its maximum input level (see your interface manual, with the input gain at minimum). <strong>Off</strong> disables calibration.</li>
+<li>Open <strong>Audio &amp; MIDI</strong> (click the CPU box), section <strong>INPUT CALIBRATION</strong>. Choose your interface from the list (57 models), or <strong>Custom (enter dBu)</strong> and type its maximum input level (see your interface manual, with the input gain at minimum). <strong>Off</strong> disables calibration. Once the interface is chosen, <strong>CAL</strong> in the IN box turns it on and off.</li>
 <li>Keep the <strong>gain knob of your interface at minimum</strong>.</li>
 <li>Recognised blocks get the gain automatically: you see <strong>CAL ±x</strong> next to the block's IN, and a cyan dot on the block. The IN you set stays your own trim on top of it.</li>
 </ol>
@@ -241,14 +242,14 @@
 <h3 id="gate">GATE</h3>
 <p>A noise gate for high-gain tones. It is off at first start, with the threshold at −90 dB. It sits before the whole chain and listens to your clean guitar, so the tails of delays and reverbs ring out.</p>
 <ul>
-<li><strong>Threshold</strong> — level under which the gate closes, in dB. The number is bright while the gate is open and dim while it is closed.</li>
+<li><strong>Threshold</strong> — level under which the gate closes, in dB: drag it, <strong>double-click</strong> to type it, <strong>Alt + click</strong> for −90. The number is bright while the gate is open and dim while it is closed.</li>
 <li><strong>Learn</strong> — click the number and don't play for two seconds (<strong>DON'T PLAY</strong>): the threshold goes just above the noise of your guitar and the gate turns on. Click again to cancel. <strong>TOO LOUD</strong> means that it heard you playing, <strong>NO SIGNAL</strong> that nothing arrives from the input: in both cases the threshold stays as it was. Learn again after changing guitar, pickup or input gain.</li>
 </ul>
 <p>If an amp still hisses with the gate closed (a few plugins model the noise of the hardware), put a <strong>Noise Gate</strong> block after it in the chain.</p>
 <h3 id="pitch">PITCH</h3>
-<p>Transposes everything, −12 to +12 semitones (st). Very low latency (0 ms at 0 st). Useful to play along with songs tuned down without retuning. Double-click to go back to 0.</p>
+<p>Transposes everything, −12 to +12 semitones (st). Very low latency (0 ms at 0 st). Useful to play along with songs tuned down without retuning. <strong>Double-click</strong> to type a value, <strong>Alt + click</strong> to go back to 0.</p>
 <h3 id="doubler">DOUBLER</h3>
-<p>Stereo widening by doubling the sound (Haas effect): a delay of 3 to 20 ms. Double-click for the default. Small values = subtle width, large values = wider.</p>
+<p>Stereo widening by doubling the sound (Haas effect): a delay of 3 to 20 ms. <strong>Double-click</strong> to type a value, <strong>Alt + click</strong> for the default. Small values = subtle width, large values = wider.</p>
 <h2 id="12-tuner">12. Tuner</h2>
 <p>Open it with the <strong>TUNER</strong> button or the <strong>T</strong> key; close with <strong>Esc</strong> (or T again). It covers the chain and the plugin.</p>
 <ul>
@@ -263,7 +264,7 @@
 <p>In the top bar:</p>
 <ul>
 <li><strong>Play / stop</strong>: the play button or the <strong>Space bar</strong>.</li>
-<li><strong>Click level</strong> (dB, next to the play button): drag up/down or use the wheel; <strong>double-click</strong> = 0 dB; at the bottom (<strong>-inf</strong>) the click is silent. Changing it doesn't start the metronome.</li>
+<li><strong>Click level</strong> (dB, next to the play button): drag up/down or use the wheel; <strong>double-click</strong> to type it, <strong>Alt + click</strong> = 0 dB; at the bottom (<strong>-inf</strong>) the click is silent. Changing it doesn't start the metronome.</li>
 <li><strong>BPM</strong> (whole numbers): drag up/down or use the wheel; <strong>Shift</strong> + drag = fine; <strong>Alt + click</strong> = 120; <strong>double-click</strong> to type a value.</li>
 <li><strong>TAP</strong>: tap the tempo.</li>
 <li><strong>Time signature button</strong> → <strong>TIME SIGNATURE</strong> (4/4, 3/4, 2/4, 5/4, 6/8, 7/8).</li>
@@ -274,8 +275,9 @@
 <h2 id="14-presets">14. Presets</h2>
 <p>A preset (<code>.exorig</code> file) stores the <strong>whole rig</strong>: every slot with its plugin and all its settings, gains, names, bypass, MIDI switches, splits and lane mixers, whether the chain is shown, IN/OUT, global modules. Metronome and tuner settings are not included: they belong to the app.</p>
 <ul>
-<li><strong>Preset bar</strong>: <strong>◀ / ▶</strong> previous / next preset; the name opens the list (search, a pencil to rename a preset when the mouse is over it, favourite star, <strong>New</strong>, <strong>Import</strong>, <strong>Export</strong>); <strong>Save</strong> (⌘S); <strong>Save as…</strong>.</li>
-<li><strong>Unsaved changes</strong>: an asterisk after the name and a highlighted Save button. The settings inside the built-in blocks count too, except the Volume and Wah pedals, which you play. In an external plugin, turning a knob counts; loading a file or a preset inside it counts only if the plugin tells the host. Either way everything is saved with the preset.</li>
+<li><strong>Preset bar</strong>: <strong>◀ / ▶</strong> previous / next preset; the name opens the list (search, a bin to delete a preset and a pencil to rename it when the mouse is over it, a star that keeps your favourites at the top of the list, <strong>New</strong>, <strong>Import</strong>, <strong>Export</strong>); <strong>Save</strong> (⌘S); <strong>Save as…</strong>.</li>
+<li><strong>Unsaved changes</strong>: an asterisk after the name and a highlighted Save button. The settings inside the built-in blocks count too, except the Volume and Wah pedals, which you play. In an external plugin, turning a knob counts; loading a file or a preset inside it counts only if the plugin tells the host. Either way everything is saved with the preset. <strong>New</strong>, another preset, <strong>Import</strong> or a dropped preset first ask <strong>Save</strong> / <strong>Don't save</strong> / <strong>Cancel</strong>. Changing preset with a MIDI pedal does not ask, so that it never stops you while playing. Quitting does not ask either: the next launch finds everything as you left it, asterisk included.</li>
+<li><strong>Delete a preset</strong>: the bin in the list, after a confirmation. The file goes to the Trash of the Mac: to get it back, put it back from there. If it is the preset you are using, the chain stays as it is, with the asterisk, and Save asks for a name.</li>
 <li><strong>Open a preset file</strong>: drag a <code>.exorig</code> onto the window, or <strong>Import</strong> it.</li>
 <li><strong>Share a preset</strong> with a friend: <strong>Export</strong> it and send the file. They need the same plugins installed; missing ones appear as red slots (see <a href="#missing-plugins">§6</a>).</li>
 <li>The last session is restored when you start the app.</li>
@@ -299,9 +301,9 @@
 <p><strong>Calibrating an expression pedal.</strong> Many pedals don't send the whole range from 0 to 127, so the value never reaches its ends. After <strong>Learn</strong>, click <strong>Calibrate</strong> in the same row: bring the pedal to the heel and click <strong>Set heel</strong>, then to the toe and click <strong>Set toe</strong> (the button lights up when the pedal has moved far enough). The two values appear next to the assignment (e.g. <em>CC 11 · Ch 1 · 4–118</em>). It works for reversed pedals too. A new <strong>Learn</strong> goes back to 0–127. Each row has its own calibration: if the same pedal moves two things, calibrate both.</p>
 <p><strong>Program Change</strong> messages 0–127 load presets directly: PC 0 loads the first preset of the list in alphabetical order, PC 1 the second, and so on. Tip: name presets with a number prefix ("01 Clean", "02 Crunch"…) to control the order.</p>
 <h2 id="16-plugin-browser-and-scanning">16. Plugin browser and scanning</h2>
-<p>Open it from a dot → <strong>Insert effect here</strong> → <strong>Browse and scan plugins…</strong>.</p>
+<p>Open it from a dot → <strong>Insert effect here</strong> → <strong>Browse and scan plugins…</strong>, or from the menu <strong>ExoRig → Plugins…</strong>: there it is only for looking, scanning and choosing the favourites, without <strong>Load</strong>.</p>
 <ul>
-<li>Search by name or manufacturer; filters <strong>All</strong> / <strong>Favorites</strong> / <strong>Recent</strong>; columns name, manufacturer, format (VST3 / AU / Built-in); click the <strong>star</strong> to add a favourite.</li>
+<li>Search by name or manufacturer; filters <strong>All</strong> / <strong>Favorites</strong> / <strong>Recent</strong>; columns name, manufacturer, format (VST3 / AU / Built-in); click the <strong>star</strong> to add a favourite. A plugin already in the chain: menu of its block → <strong>Add to Favorites</strong>. The favourites are in the first item of the menu where you choose an effect.</li>
 <li><strong>Scan</strong> — scans the system plugin folders again: adds new plugins, <strong>removes uninstalled ones</strong>, retries plugins that failed.</li>
 <li>Menu <strong>ExoRig → Hide Audio Units</strong> leaves the AU plugins out of the menus and of this window, handy when you have the same plugins as VST3 too. Presets that use them keep working.</li>
 <li><strong>Add file…</strong> — load a single <code>.vst3</code> / <code>.component</code> from any folder.</li>
@@ -361,8 +363,9 @@
 <tr><td><strong>Space</strong></td><td>Start / stop the metronome</td></tr>
 <tr><td><strong>⌘S</strong></td><td>Save the preset</td></tr>
 <tr><td><strong>⌘Z</strong> / <strong>⇧⌘Z</strong></td><td>Undo / redo the last change to the chain</td></tr>
-<tr><td><strong>⌘C</strong> / <strong>⌘V</strong></td><td>Copy the selected block / paste it (into the empty slot under the mouse, or the next free one)</td></tr>
-<tr><td><strong>⌘D</strong></td><td>Duplicate the selected block</td></tr>
+<tr><td><strong>⌘C</strong> / <strong>⌘V</strong></td><td>Copy the selected block / paste it (into the empty slot under the mouse, or right after the selected block)</td></tr>
+<tr><td><strong>⌘D</strong></td><td>Duplicate the selected block, right after it</td></tr>
+<tr><td><strong>⇧⌘D</strong></td><td>Duplicate the selected block in parallel, in another lane</td></tr>
 <tr><td><strong>Enter</strong> / <strong>Esc</strong></td><td>Confirm / cancel in dialogs</td></tr>
 </tbody></table></div>
 <h2 id="20-where-your-data-is-stored">20. Where your data is stored</h2>
@@ -384,7 +387,7 @@
 <ol>
 <li>Open <strong>Audio &amp; MIDI</strong> (CPU box): are the right input/output device and input channels selected?</li>
 <li>Does the <strong>IN</strong> meter move when you play? If not, check cable, interface input and the microphone permission (<a href="#microphone-permission">§2</a>).</li>
-<li>Is <strong>MUTE</strong> on in the IN box? Is the output muted by the feedback protection (built-in mic + speakers)?</li>
+<li>Is the word <strong>IN</strong> or <strong>OUT</strong> red (muted)? Click it. Is the output muted by the feedback protection (built-in mic + speakers)?</li>
 <li>Is there a <strong>red slot</strong> in the chain? The audio stops there: right-click → Bypass, Replace or Locate.</li>
 <li>Is the tuner open with <strong>MUTE OUTPUT</strong> on?</li>
 <li>Was the interface <strong>off or in standby</strong>? When it comes back, ExoRig restarts the audio by itself within a few seconds. The CPU box tells: at 0% no audio is running (CAL then shows the last value applied, or nothing if the audio never started).</li>
@@ -409,10 +412,19 @@ Play a single string, let it ring, and turn the guitar volume up. Check the IN m
 Check that <strong>Let chatbots control ExoRig</strong> is on (menu <strong>ExoRig → Connect a Chatbot…</strong>), then restart the chatbot. If you moved ExoRig.app, copy the configuration again (<a href="#18-chatbot-control">§18</a>).</p>
 <p><strong>The app won't open ("cannot be verified")</strong><br>
 See <a href="#exorig-cant-be-opened--apple-could-not-verify">§2</a>.</p>
+<h3 id="reporting-a-problem">Reporting a problem</h3>
+<p>Open an issue at <a href="https://github.com/ExoRig/exorig.github.io/issues">github.com/ExoRig/exorig.github.io/issues</a> (you need a free GitHub account; ideas are welcome too). Issues are public: don't write anything private in them. It helps to include:</p>
+<ul>
+<li>what you were doing, what you expected and what happened instead;</li>
+<li>the version of ExoRig (menu <strong>ExoRig → About ExoRig</strong>), of macOS, and your audio interface;</li>
+<li>the plugin involved, with its format (VST3 or AU);</li>
+<li>a screenshot, and the preset (<code>.exorig</code>, zipped) if the problem comes with it. A preset contains the file paths of your captures and IRs, which may include your Mac user name;</li>
+<li>if ExoRig closed by itself, the text of the macOS crash report.</li>
+</ul>
 <h2 id="22-known-limitations">22. Known limitations</h2>
 <ul>
 <li>Mac with Apple Silicon only; no Windows version yet.</li>
-<li>No CLAP plugin hosting yet.</li>
+<li>VST3 and Audio Unit plugins only.</li>
 <li>Beta software: back up your presets.</li>
 </ul>
 <h2 id="23-glossary">23. Glossary</h2>
@@ -434,13 +446,13 @@ See <a href="#exorig-cant-be-opened--apple-could-not-verify">§2</a>.</p>
 <li><strong>CC</strong> — MIDI Control Change, sent by switches and expression pedals.</li>
 </ul>
 <h2 id="24-license">24. License</h2>
-<p>ExoRig is free, for paid work too, but it is not open source: please share the link to the website, not the app. What you make with it is yours. The full licence, with the software by others that ExoRig contains, is in the menu <strong>ExoRig → Licenses…</strong>.</p>
+<p>ExoRig is free, for paid work too, but it is not open source: please share the link to the website, not the app. Donations are voluntary: once in a while, at start, a small window asks if you want to support it; tick <strong>Don't show again</strong> and it won't come back (it stays in the menu <strong>ExoRig → Support ExoRig…</strong>). What you make with it is yours. The full licence, with the software by others that ExoRig contains, is in the menu <strong>ExoRig → Licenses…</strong>.</p>
 </main>
 </div>
 
 <footer><div class="wrap">
   <span>© 2026 Mattia Panciroli · <a href="license.html">License</a></span>
-  <span><a href="index.html">Home</a> · <a data-site="kofi" data-attr="href" href="#">Ko-fi</a></span>
+  <span><a href="index.html">Home</a> · <a data-site="issuesUrl" data-attr="href" href="#">Report a problem</a> · <a data-site="kofi" data-attr="href" href="#">Ko-fi</a></span>
 </div></footer>
 <script src="config.js"></script><script src="main.js"></script>
 <script>if (matchMedia("(max-width:900px)").matches) document.querySelector(".toc").open = false;</script>
