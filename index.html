@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExoRig — guitar rig host</title>
+<meta name="description" content="The boring stuff that makes your virtual rig actually work. A guitar rig host for Mac: VST3/AU signal chains with parallel lanes, built-in effects, tuner, metronome and MIDI control.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="assets/logo.svg" alt="ExoRig" width="98" height="30"></a>
+  <nav><a href="#features">Features</a><a href="#chatbot">Chatbot</a><a href="#download">Download</a><a href="#manual">Manual</a>
+  <a class="btn primary" style="padding:6px 14px;color:var(--onacc)" data-site="kofi" data-attr="href" href="#">Support</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <h1 class="logo"><img src="assets/logo.webp" width="1575" height="510" alt="ExoRig"></h1>
+  <h2 class="tagline" data-site="tagline">The boring stuff that makes your virtual rig actually work.</h2>
+  <p>A standalone host that loads any VST3/AU, saves your whole rig as a preset, and adds what your plugin suite forgot: tuner, metronome, gate, level matching, foot control.</p>
+  <div class="cta">
+    <a class="btn primary" data-site="downloadUrl" data-attr="href" href="#download">Download for macOS</a>
+    <a class="btn" data-site="kofi" data-attr="href" href="#">♥ Support on Ko-fi</a>
+  </div>
+  <small>Beta · No DAW needed · macOS 13+ on Apple Silicon · hosts VST3 and AU</small>
+  <img class="shot" src="assets/screen_ir.webp" width="2360" height="1636" alt="ExoRig: a chain that splits into three lanes, with the IR Loader open below it">
+</div>
+
+<section id="why"><div class="wrap">
+  <h2>Two things guitar players keep running into</h2>
+  <p class="sub">Most amp-sim suites are great at tone and thin on everything around it.</p>
+  <div class="cards two">
+    <div class="card big"><span class="num">1</span><h3>The suite is missing the basics</h3>
+      <p>No tuner. No metronome. No noise gate. Sometimes no standalone app at all, so you can't even plug in without opening a DAW.</p>
+      <p class="fix">→ <b>ExoRig</b> ships them built in, ready in any rig.</p></div>
+    <div class="card big"><span class="num">2</span><h3>Signal chains live inside the DAW</h3>
+      <p>Building a chain from your own plugins means a DAW project: new track, input, arm, routing, save. Fine for recording, slow for just playing.</p>
+      <p class="fix">→ Build the chain once here, save it as a <b>preset</b>, recall it in one click.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>Open it. Pick a preset. Play.</h2>
+  <p class="sub">The same idea as the dedicated suites, but with the plugins you already own.</p>
+  <div class="steps">
+    <div><b>1 · Load</b><p>Add your VST3/AU plugins or the built-in blocks, up to 12 in a row. One full suite is enough, too: hide the chain and give it the whole window.</p></div>
+    <div><b>2 · Shape</b><p>Split into 2, 3 or 4 parallel lanes and merge back, as many times as you like. Latency is aligned for you.</p></div>
+    <div><b>3 · Save</b><p>Store the whole rig, plugin settings included, as a preset. Recall it with a click or a footswitch.</p></div>
+  </div>
+  <div class="shots">
+    <figure><img src="assets/screen_nam.webp" width="2360" height="1636" loading="lazy" alt="The NAM Loader with an amp capture"><figcaption>An amp capture in the NAM Loader</figcaption></figure>
+    <figure><img src="assets/screen_gate.webp" width="2360" height="1636" loading="lazy" alt="The Noise Gate after the amp"><figcaption>The Noise Gate after the amp, before the split</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>Eight blocks already inside</h2>
+  <p class="sub">Nothing else to install. Put them anywhere in the chain, next to your own plugins.</p>
+  <img class="rack" src="assets/gate.webp" width="1800" height="420" loading="lazy" alt="The Noise Gate block, drawn as a rack unit">
+  <div class="pedals">
+    <img src="assets/pitch.webp" width="720" height="972" loading="lazy" alt="The Pitch Shifter block" style="flex-grow:720">
+    <img src="assets/doubler.webp" width="720" height="972" loading="lazy" alt="The Doubler block" style="flex-grow:720">
+    <img src="assets/eq.webp" width="843" height="972" loading="lazy" alt="The EQ-7 block" style="flex-grow:843">
+    <img src="assets/wah.webp" width="690" height="972" loading="lazy" alt="The Wah block" style="flex-grow:690">
+    <img src="assets/volume.webp" width="690" height="972" loading="lazy" alt="The Volume block" style="flex-grow:690">
+  </div>
+  <div class="cards">
+    <div class="card"><h3><span class="dot"></span>Noise Gate</h3><p>One in the top bar learns its threshold from your silence. The block listens to the clean guitar, lined up with the chain.</p></div>
+    <div class="card"><h3><span class="dot"></span>Pitch Shifter &amp; Doubler</h3><p>Drop or raise the tuning by up to 12 semitones, blend it with the dry sound, or widen the signal in stereo.</p></div>
+    <div class="card"><h3><span class="dot"></span>IR Loader</h3><p>Up to four cabinet IRs, aligned automatically and level-matched, at zero latency.</p></div>
+    <div class="card"><h3><span class="dot"></span>NAM Loader</h3><p>Plays Neural Amp Modeler captures, with tone controls and consistent loudness.</p></div>
+    <div class="card"><h3><span class="dot"></span>EQ-7</h3><p>Seven-band graphic EQ pedal, with one set of bands for guitar and one for bass.</p></div>
+    <div class="card"><h3><span class="dot"></span>Volume &amp; Wah</h3><p>Play them with an expression pedal. Set where the wah sweep starts and ends; it switches itself on when you move it.</p></div>
+  </div>
+</div></section>
+
+<section id="rig"><div class="wrap">
+  <h2>And everything around them</h2>
+  <p class="sub">The unglamorous part that decides whether you actually play.</p>
+  <div class="cards">
+    <div class="card"><h3><span class="dot"></span>Tuner</h3><p>Big, clear and fed by the clean guitar. POLY mode checks all the strings with one strum.</p></div>
+    <div class="card"><h3><span class="dot"></span>Metronome</h3><p>Always in the top bar, with tap tempo. Tempo-synced plugins follow it.</p></div>
+    <div class="card"><h3><span class="dot"></span>Same loudness everywhere</h3><p>One click on NORM matches your presets, no playing needed. A safety limiter watches the output.</p></div>
+    <div class="card"><h3><span class="dot"></span>MIDI control</h3><p>Learn any footswitch. Twelve switches turn blocks on and off, and each one follows its block when you move it. Expression pedals can be calibrated to their real travel. Program Change loads presets.</p></div>
+    <div class="card"><h3><span class="dot"></span>Input calibration</h3><p>Pick your audio interface and the amp sims ExoRig recognises get the input level they were designed for. Experimental: trust your ears.</p></div>
+    <div class="card"><h3><span class="dot"></span>Safe to experiment</h3><p>Undo and redo cover every change to the chain. A broken plugin can't crash ExoRig while scanning, missing plugins keep their settings, and the Mac's mic and speakers start muted.</p></div>
+  </div>
+</div></section>
+
+<section id="chatbot"><div class="wrap">
+  <h2>Ask a chatbot for the rig</h2>
+  <p class="sub">"Make a clean preset with my compressor, the NAM Loader and a short delay." Optional, and off until you turn it on.</p>
+  <div class="cards">
+    <div class="card"><h3><span class="dot"></span>It works on your rig</h3><p>The chatbot adds blocks, splits and settings while you play, using the plugins you already have. Changes to the chain can be undone. With ExoRig closed it can still create and edit presets.</p></div>
+    <div class="card"><h3><span class="dot"></span>With programs on your Mac</h3><p>Claude Desktop, Claude Code, Cursor and others that support local MCP servers. ExoRig gives you the configuration to paste. A chatbot open in the browser can't reach it.</p></div>
+    <div class="card"><h3><span class="dot"></span>You decide</h3><p>One switch in the app: off, every request is refused. It can't hear your guitar. What it reads, such as preset and plugin names and settings, may go to the company that runs the chatbot.</p></div>
+  </div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <h2>Download</h2>
+  <p class="sub">Free. If it's useful to you, a coffee helps development.</p>
+  <div class="dl">
+    <div class="card"><h3>macOS · Apple Silicon</h3><p>Standalone app, macOS 13 or later.</p><p style="margin-top:14px"><a class="btn primary" data-site="downloadUrl" data-attr="href" href="#">Latest release</a></p></div>
+    <div class="card soon"><h3>Windows</h3><p>Planned.</p></div>
+    <div class="card soon"><h3>CLAP</h3><p>Planned.</p></div>
+  </div>
+  <p class="note" data-needs-download>The beta isn't notarized by Apple yet: try to open it once, then go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.</p>
+</div></section>
+
+<section id="manual"><div class="wrap">
+  <h2>Manual</h2>
+  <p class="sub">Getting started, chains and lanes, levels, tuner, MIDI, chatbot control and troubleshooting.</p>
+  <a class="btn" href="manual.html">Read the manual →</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Mattia Panciroli</span>
+  <span><a data-site="kofi" data-attr="href" href="#">Ko-fi</a> · ExoRig sends nothing over the internet.</span>
+</div></footer>
+<script src="config.js"></script><script src="main.js"></script>
+</body></html>
