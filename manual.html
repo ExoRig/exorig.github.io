@@ -78,7 +78,7 @@
 <div class="table"><table>
 <thead><tr><th>Area</th><th>What it contains</th></tr></thead>
 <tbody>
-<tr><td><strong>Top bar</strong></td><td>ExoRig logo, <strong>TUNER</strong>, the <strong>GATE</strong>, <strong>PITCH</strong> and <strong>DOUBLER</strong> chips, <strong>Focus</strong>, <strong>MIDI mappings</strong>, the <strong>metronome</strong> (play, click level, BPM, TAP, time signature), the <strong>CPU</strong> box (opens Audio &amp; MIDI).</td></tr>
+<tr><td><strong>Top bar</strong></td><td>ExoRig logo, <strong>TUNER</strong>, the <strong>GATE</strong>, <strong>PITCH</strong> and <strong>DOUBLER</strong> chips, <strong>Focus</strong>, <strong>MIDI mappings</strong>, the <strong>metronome</strong> (play, click level, BPM, TAP, time signature, arrow for its screen), the <strong>CPU</strong> box (opens Audio &amp; MIDI).</td></tr>
 <tr><td><strong>Preset bar</strong></td><td>Previous/next preset arrows, preset name (click for the list), <strong>Save</strong>, <strong>Save as</strong>, <strong>Undo</strong>, <strong>Redo</strong>, and the button that shows or hides the signal chain (<strong>C</strong>).</td></tr>
 <tr><td><strong>Chain strip</strong></td><td><em>(can be hidden)</em> <strong>IN</strong> with its meter at the left end, <strong>OUT</strong> with its meter at the right end, and between them the blocks you add (up to 12 in a row), the split/merge nodes, the wires.</td></tr>
 <tr><td><strong>Plugin panel</strong></td><td>The editor of the selected plugin; the strip on its top edge has its power button, IN/OUT gain, calibration, channel mode and "⋯" menu.</td></tr>
@@ -269,9 +269,20 @@
 <li><strong>TAP</strong>: tap the tempo.</li>
 <li><strong>Time signature button</strong> → <strong>TIME SIGNATURE</strong> (4/4, 3/4, 2/4, 5/4, 6/8, 7/8).</li>
 <li>A beat LED shows the count.</li>
-<li>Plugins with a tempo (delays, loopers) follow the metronome's tempo.</li>
+<li><strong>Arrow</strong> (or the <strong>M</strong> key): the metronome screen.</li>
+<li>Plugins with a tempo (delays, loopers) follow the metronome's tempo, also when it changes by itself.</li>
 </ul>
-<p>Tempo, time signature and click level belong to the app, not to the preset: they stay the same when you change preset and when you reopen ExoRig.</p>
+<p><strong>Metronome screen</strong>, in place of the plugin panel. Closing it (<strong>M</strong> or <strong>Esc</strong>) doesn't stop the metronome.</p>
+<ul>
+<li><strong>Start / Stop</strong>, <strong>Tap</strong> and the tempo in large figures, with <strong>-</strong> and <strong>+</strong> to change it by 1.</li>
+<li><strong>Reset</strong> (or the <strong>R</strong> key): the whole exercise from the start, without stopping: full time, first tempo, first bar. It can be assigned to a footswitch (MIDI mappings → <strong>Reset exercise</strong>).</li>
+<li><strong>Beats</strong>: click one to change it: accent, normal, soft, mute. A new time signature brings its own accents.</li>
+<li><strong>Notes</strong> next to the time signatures: 1, 2, 3 or 4 clicks per beat.</li>
+<li><strong>Timer</strong>: 1, 2, 5, 10 minutes or a time of your own. At the end the metronome finishes the bar and stops, or with <strong>Repeat</strong> the time starts again. The time left is also in the top bar. With the timer off it counts how long you have played.</li>
+<li><strong>Speed up</strong>: from one tempo to another, by a few BPM every few bars. If the second tempo is lower, it slows down.</li>
+<li><strong>Silent bars</strong>: some bars with the click, then some without, to train your own sense of time.</li>
+</ul>
+<p>Tempo, time signature, click level and everything on the metronome screen belong to the app, not to the preset: they stay the same when you change preset and when you reopen ExoRig.</p>
 <h2 id="14-presets">14. Presets</h2>
 <p>A preset (<code>.exorig</code> file) stores the <strong>whole rig</strong>: every slot with its plugin and all its settings, gains, names, bypass, MIDI switches, splits and lane mixers, whether the chain is shown, IN/OUT, global modules. Metronome and tuner settings are not included: they belong to the app.</p>
 <ul>
@@ -295,7 +306,7 @@
 </ul></li>
 <li>The last MIDI message received is always shown: handy to check your controller.</li>
 </ol>
-<p>Available actions (28): <strong>Next preset</strong>, <strong>Previous preset</strong>, <strong>Tuner on/off</strong>, <strong>Tuner mute</strong>, <strong>Metronome on/off</strong>, <strong>Tap tempo</strong>, <strong>Gate on/off</strong>, <strong>Pitch on/off</strong>, <strong>Pitch up</strong>, <strong>Pitch down</strong>, <strong>Doubler on/off</strong>, <strong>Switch 1–12</strong> (blocks on/off), <strong>Input level pedal</strong>, <strong>Output level pedal</strong>, <strong>Volume block pedal</strong>, <strong>Wah block pedal</strong>, <strong>Wah block on/off</strong>.</p>
+<p>Available actions (29): <strong>Next preset</strong>, <strong>Previous preset</strong>, <strong>Tuner on/off</strong>, <strong>Tuner mute</strong>, <strong>Metronome on/off</strong>, <strong>Tap tempo</strong>, <strong>Reset exercise</strong>, <strong>Gate on/off</strong>, <strong>Pitch on/off</strong>, <strong>Pitch up</strong>, <strong>Pitch down</strong>, <strong>Doubler on/off</strong>, <strong>Switch 1–12</strong> (blocks on/off), <strong>Input level pedal</strong>, <strong>Output level pedal</strong>, <strong>Volume block pedal</strong>, <strong>Wah block pedal</strong>, <strong>Wah block on/off</strong>.</p>
 <p><strong>Switches 1–12</strong> turn blocks on and off. Each block carries the number of its switch: a new block takes the first free one and keeps it when you move it, and deleting a block doesn't change the others. To choose another, or <strong>None</strong>, open the block's menu → <strong>MIDI switch</strong>; the list in <strong>MIDI mappings</strong> shows which block each switch controls now. Two blocks can share a switch: with one on and one off, each press swaps them. The numbers are saved with the preset, the footswitches you learned are not: learn them once and they work in every preset.</p>
 <p>The Volume and Wah actions act on <strong>all</strong> the Volume or Wah blocks in the chain together. If the Wah doesn't switch off with the pedal at the heel, your pedal doesn't go down to 0: calibrate it.</p>
 <p><strong>Calibrating an expression pedal.</strong> Many pedals don't send the whole range from 0 to 127, so the value never reaches its ends. After <strong>Learn</strong>, click <strong>Calibrate</strong> in the same row: bring the pedal to the heel and click <strong>Set heel</strong>, then to the toe and click <strong>Set toe</strong> (the button lights up when the pedal has moved far enough). The two values appear next to the assignment (e.g. <em>CC 11 · Ch 1 · 4–118</em>). It works for reversed pedals too. A new <strong>Learn</strong> goes back to 0–127. Each row has its own calibration: if the same pedal moves two things, calibrate both.</p>
@@ -359,7 +370,9 @@
 <tr><td><strong>T</strong></td><td>Open / close the tuner</td></tr>
 <tr><td><strong>F</strong></td><td>Focus on / off (only the plugin)</td></tr>
 <tr><td><strong>C</strong></td><td>Show / hide the chain</td></tr>
-<tr><td><strong>Esc</strong></td><td>Close the tuner, or leave Focus</td></tr>
+<tr><td><strong>M</strong></td><td>Open / close the metronome screen</td></tr>
+<tr><td><strong>R</strong></td><td>Reset the exercise (on the metronome screen)</td></tr>
+<tr><td><strong>Esc</strong></td><td>Close the tuner or the metronome screen, or leave Focus</td></tr>
 <tr><td><strong>Space</strong></td><td>Start / stop the metronome</td></tr>
 <tr><td><strong>⌘S</strong></td><td>Save the preset</td></tr>
 <tr><td><strong>⌘Z</strong> / <strong>⇧⌘Z</strong></td><td>Undo / redo the last change to the chain</td></tr>
