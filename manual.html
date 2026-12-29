@@ -63,6 +63,13 @@
 <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong> next to the ExoRig message. Confirm with your password.</li>
 <li>From now on it opens normally.</li>
 </ol>
+<h3 id="updates">Updates</h3>
+<p>Once a day at most, when it starts, ExoRig asks its website for the number of the latest version. If there is a new one, a window tells you: <strong>Open website</strong> takes you to the download, <strong>Skip this version</strong> stops the reminder until the next one. ExoRig never downloads or installs anything by itself: to update, close it and replace the old <strong>ExoRig.app</strong> in <strong>Applications</strong>. Presets and settings stay as they are.</p>
+<ul>
+<li>Menu <strong>ExoRig → Check for Updates…</strong> checks now.</li>
+<li>Untick <strong>ExoRig → Check for Updates at Start</strong> and ExoRig no longer checks by itself.</li>
+<li>Nothing about you, your rig or your presets is sent. As with any web page, the site's host (GitHub) sees your IP address.</li>
+</ul>
 <h3 id="microphone-permission">Microphone permission</h3>
 <p>On first start macOS asks whether ExoRig may use the microphone. Answer <strong>Allow</strong>: on macOS every audio input (including the guitar input of your interface) counts as "microphone". If you clicked Don't Allow, enable it in <strong>System Settings → Privacy &amp; Security → Microphone</strong>.</p>
 <h2 id="3-first-start">3. First start</h2>
@@ -290,7 +297,7 @@
 <li><strong>Unsaved changes</strong>: an asterisk after the name and a highlighted Save button. The settings inside the built-in blocks count too, except the Volume and Wah pedals, which you play. In an external plugin, turning a knob counts; loading a file or a preset inside it counts only if the plugin tells the host. Either way everything is saved with the preset. <strong>New</strong>, another preset, <strong>Import</strong> or a dropped preset first ask <strong>Save</strong> / <strong>Don't save</strong> / <strong>Cancel</strong>. Changing preset with a MIDI pedal does not ask, so that it never stops you while playing. Quitting does not ask either: the next launch finds everything as you left it, asterisk included.</li>
 <li><strong>Delete a preset</strong>: the bin in the list, after a confirmation. The file goes to the Trash of the Mac: to get it back, put it back from there. If it is the preset you are using, the chain stays as it is, with the asterisk, and Save asks for a name.</li>
 <li><strong>Open a preset file</strong>: drag a <code>.exorig</code> onto the window, or <strong>Import</strong> it.</li>
-<li><strong>Share a preset</strong> with a friend: <strong>Export</strong> it and send the file. They need the same plugins installed; missing ones appear as red slots (see <a href="#missing-plugins">§6</a>).</li>
+<li><strong>Share a preset</strong> with a friend: <strong>Export…</strong> it and send the file. They need the same plugins installed; missing ones appear as red slots (see <a href="#missing-plugins">§6</a>).</li>
 <li>The last session is restored when you start the app.</li>
 </ul>
 <h2 id="15-midi-control">15. MIDI control</h2>
@@ -359,7 +366,7 @@
 </ul>
 <h3 id="privacy">Privacy</h3>
 <ul>
-<li>ExoRig itself sends nothing over the internet. The chatbot starts a small program inside ExoRig.app, which talks to the app on your Mac only; other users of the Mac can't use it.</li>
+<li>ExoRig sends none of this over the internet: it goes online only to <a href="#updates">check for a new version</a>. The chatbot starts a small program inside ExoRig.app, which talks to the app on your Mac only; other users of the Mac can't use it.</li>
 <li>What the chatbot reads goes to the chatbot, and usually to the company that runs it: names of presets and plugins, their settings, positions of files (which may contain your user name), levels. <strong>It can't hear or record your guitar.</strong></li>
 <li>With <strong>Let chatbots control ExoRig</strong> off, all the requests of the chatbot are refused, with ExoRig open or closed.</li>
 </ul>
