@@ -18,10 +18,10 @@
   <h2 class="tagline" data-site="tagline">The boring stuff that makes your virtual rig actually work.</h2>
   <p>A standalone host that loads any VST3/AU, saves your whole rig as a preset, and adds what your plugin suite sometimes forgets: tuner, metronome, gate, level matching, foot control.</p>
   <div class="cta">
-    <a class="btn primary" data-site="downloadUrl" data-attr="href" href="#download">Download for macOS</a>
+    <a class="btn primary" href="#download">Download for macOS</a>
     <a class="btn" data-site="kofi" data-attr="href" href="#">♥ Support on Ko-fi</a>
   </div>
-  <small>Beta · No DAW needed · macOS 13+ on Apple Silicon · hosts VST3 and AU</small>
+  <small>Beta · No DAW needed · Mac with Apple Silicon or Intel · hosts VST3 and AU</small>
   <img class="shot" src="assets/screen_ir.webp" width="2360" height="1620" alt="ExoRig: a chain that splits into three lanes, with the IR Loader open below it">
 </div>
 
@@ -77,12 +77,15 @@
   <h2>And everything around them</h2>
   <p class="sub">The unglamorous part that decides whether you actually play.</p>
   <div class="cards">
+    <div class="card"><h3><span class="dot"></span>Scenes</h3><p>Up to eight versions of one preset, such as clean, crunch and lead. Amps and effects go on and off and lanes change level at the press of a key or footswitch, with no loading and no clicks.</p></div>
     <div class="card"><h3><span class="dot"></span>Tuner</h3><p>Big, clear and fed by the clean guitar. POLY mode checks all the strings with one strum.</p></div>
     <div class="card"><h3><span class="dot"></span>Metronome</h3><p>Always in the top bar, with tap tempo. Its own screen adds a practice timer, automatic speed-up and silent bars. Tempo-synced plugins follow it.</p></div>
     <div class="card"><h3><span class="dot"></span>Same loudness everywhere</h3><p>One click on NORM matches your presets, no playing needed. A safety limiter watches the output.</p></div>
     <div class="card"><h3><span class="dot"></span>MIDI control</h3><p>Learn any footswitch. Twelve switches turn blocks on and off, and each one follows its block when you move it. Expression pedals can be calibrated to their real travel. Program Change loads presets.</p></div>
     <div class="card"><h3><span class="dot"></span>Input calibration</h3><p>Pick your audio interface and the amp sims ExoRig recognises get the input level they were designed for. Experimental: trust your ears.</p></div>
     <div class="card"><h3><span class="dot"></span>Safe to experiment</h3><p>Undo and redo cover every change to the chain. A broken plugin can't crash ExoRig while scanning, missing plugins keep their settings, and the Mac's mic and speakers start muted.</p></div>
+    <div class="card"><h3><span class="dot"></span>Picks up where you left off</h3><p>The rig you are working on is saved by itself while you play, and it is there when you open ExoRig again, even after a crash.</p></div>
+    <div class="card"><h3><span class="dot"></span>From here to your DAW</h3><p>Found the sound? Export it to REAPER as a track template, or straight into the session open in LUNA: your plugins on their tracks, lanes included. The built-in blocks stay in ExoRig.</p></div>
   </div>
 </div></section>
 
@@ -100,22 +103,23 @@
   <h2>Download</h2>
   <p class="sub">Free. If it's useful to you, a coffee helps development.</p>
   <div class="dl">
-    <div class="card"><h3>macOS · Apple Silicon</h3><p>Standalone app, macOS 13 or later.</p><p style="margin-top:14px"><a class="btn primary" data-site="downloadUrl" data-attr="href" href="#">Download ExoRig 0.93 (beta)</a></p></div>
+    <div class="card"><h3>macOS · Apple Silicon</h3><p>Standalone app, macOS 13 or later.</p><p style="margin-top:14px"><a class="btn primary" data-site="downloadUrl" data-attr="href" href="#">Download ExoRig 0.94 (beta)</a></p></div>
+    <div class="card"><h3>macOS · Intel</h3><p>Test version, macOS 12 or later. It has been tried much less: tell me how it goes.</p><p style="margin-top:14px"><a class="btn" data-site="downloadUrlIntel" data-attr="href" href="#">Download 0.94 for Intel</a></p></div>
     <div class="card soon"><h3>Windows</h3><p>Planned.</p></div>
   </div>
   <div class="card trust">
     <div data-needs="downloadUrl"><h3>"Apple could not verify…"</h3>
     <p>That warning is expected. Apple only checks apps from paying developers ($99 a year), and ExoRig isn't there yet: it's the first thing donations will pay for. To open it:</p>
     <ol><li>Try to open ExoRig once and close the warning.</li>
-    <li>Go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
+    <li>Go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. On macOS 12: <b>System Preferences → Security &amp; Privacy → General</b>.</li>
     <li>That's it: from then on it opens normally.</li></ol></div>
     <h3>Why you can trust it</h3>
     <ul><li>It's made by one person, who signs with a real name: <b>Mattia Panciroli</b>.</li>
     <li>It has no account, no ads and no tracking. It goes online only to check if there is a new version, and you can turn that off.</li>
     <li>It asks for the microphone because that's what macOS calls every audio input, your guitar included.</li>
     <li>Chatbot control is off until you turn it on.</li>
-    <li data-needs="virusTotalUrl">Dozens of antivirus engines have checked this very file: <a data-site="virusTotalUrl" data-attr="href" href="#">see the VirusTotal report</a>.</li>
-    <li data-needs="sha256">SHA-256 of the zip, to check that your copy is intact: <code data-site="sha256"></code></li></ul>
+    <li data-needs="virusTotalUrl">Dozens of antivirus engines have checked these very files: see the VirusTotal reports for <a data-site="virusTotalUrl" data-attr="href" href="#">Apple Silicon</a> and <a data-site="virusTotalUrlIntel" data-attr="href" href="#">Intel</a>.</li>
+    <li data-needs="sha256">SHA-256 of the zip, to check that your copy is intact. Apple Silicon: <code data-site="sha256"></code> Intel: <code data-site="sha256Intel"></code></li></ul>
   </div>
 </div></section>
 

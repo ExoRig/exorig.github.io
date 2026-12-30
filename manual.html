@@ -49,8 +49,7 @@
 <p><strong>Noise Gate</strong>, <strong>Pitch Shifter</strong>, <strong>Doubler</strong>, <strong>IR Loader</strong>, <strong>NAM Loader</strong>, <strong>EQ-7</strong>, <strong>Volume</strong> and <strong>Wah</strong> are built into the app: there is nothing else to install.</p>
 <h2 id="1-requirements">1. Requirements</h2>
 <ul>
-<li>A Mac with <strong>Apple Silicon</strong> (M1 or later). Intel Macs are not supported.</li>
-<li><strong>macOS 13 (Ventura) or later</strong>.</li>
+<li>A Mac with <strong>Apple Silicon</strong> (M1 or later) and <strong>macOS 13 (Ventura) or later</strong>, or an <strong>Intel Mac</strong> with <strong>macOS 12 (Monterey) or later</strong>. Each has its own download; the one for Intel is a test version, tried much less.</li>
 <li>An audio interface with an instrument (Hi-Z) input is strongly recommended. The Mac's built-in microphone works only for a quick test.</li>
 <li>Something that makes the amp sound: your own amp-sim plugins (VST3 or Audio Unit), or free Neural Amp Modeler captures (<code>.nam</code>) and cabinet IRs, played by the built-in <strong>NAM Loader</strong> and <strong>IR Loader</strong>. ExoRig comes without captures or IRs.</li>
 </ul>
@@ -60,7 +59,7 @@
 <p>The beta is not signed by Apple, so macOS blocks it the first time. This is expected.</p>
 <ol>
 <li>Try to open ExoRig once and close the warning.</li>
-<li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong> next to the ExoRig message. Confirm with your password.</li>
+<li>Open <strong>System Settings → Privacy &amp; Security</strong> (on macOS 12: <strong>System Preferences → Security &amp; Privacy → General</strong>), scroll down and click <strong>Open Anyway</strong> next to the ExoRig message. Confirm with your password.</li>
 <li>From now on it opens normally.</li>
 </ol>
 <h3 id="updates">Updates</h3>
@@ -86,7 +85,7 @@
 <thead><tr><th>Area</th><th>What it contains</th></tr></thead>
 <tbody>
 <tr><td><strong>Top bar</strong></td><td>ExoRig logo, <strong>TUNER</strong>, the <strong>GATE</strong>, <strong>PITCH</strong> and <strong>DOUBLER</strong> chips, <strong>Focus</strong>, <strong>MIDI mappings</strong>, the <strong>metronome</strong> (play, click level, BPM, TAP, time signature, arrow for its screen), the <strong>CPU</strong> box (opens Audio &amp; MIDI).</td></tr>
-<tr><td><strong>Preset bar</strong></td><td>Previous/next preset arrows, preset name (click for the list), <strong>Save</strong>, <strong>Save as</strong>, <strong>Undo</strong>, <strong>Redo</strong>, and the button that shows or hides the signal chain (<strong>C</strong>).</td></tr>
+<tr><td><strong>Preset bar</strong></td><td>Previous/next preset arrows, preset name (click for the list), <strong>Save</strong>, <strong>Save as</strong>, <strong>Undo</strong>, <strong>Redo</strong>, the button that shows or hides the signal chain (<strong>C</strong>), and the <a href="#scenes">scenes</a>.</td></tr>
 <tr><td><strong>Chain strip</strong></td><td><em>(can be hidden)</em> <strong>IN</strong> with its meter at the left end, <strong>OUT</strong> with its meter at the right end, and between them the blocks you add (up to 12 in a row), the split/merge nodes, the wires.</td></tr>
 <tr><td><strong>Plugin panel</strong></td><td>The editor of the selected plugin; the strip on its top edge has its power button, IN/OUT gain, calibration, channel mode and "⋯" menu.</td></tr>
 </tbody></table></div>
@@ -119,23 +118,24 @@
 <li><strong>Click</strong> a block to show its editor in the plugin panel below.</li>
 <li><strong>Right-click</strong> a block (or the "⋯" menu of the panel) for:
 <ul>
-<li><strong>Bypass</strong> / <strong>Enable</strong> — a bypassed block lets the audio through untouched;</li>
+<li><strong>Bypass</strong> / <strong>Enable</strong> — a bypassed block lets the audio through untouched, unless you choose otherwise in <strong>When off</strong>;</li>
 <li><strong>Copy</strong>, <strong>Paste "…"</strong> (the plugin <em>with all its settings</em>, right after this block), <strong>Duplicate</strong> (a copy right after it), <strong>Duplicate in parallel</strong> (a copy that plays next to it, in another lane: it opens a split, or uses an empty lane or adds one, up to four. The volume stays the same, and you hear the difference when you change one of the two);</li>
 <li><strong>Rename…</strong> — your own name for the block;</li>
 <li><strong>Delete</strong>;</li>
 <li><strong>Open in window</strong> — the editor in a separate floating window;</li>
 <li><strong>Calibrate as</strong> — see <a href="#10-levels-norm-safety-limiter-calibration">§10</a>;</li>
 <li><strong>MIDI switch</strong> — the footswitch that turns the block on and off, see <a href="#15-midi-control">§15</a>;</li>
+<li><strong>When off</strong> — what the block does while it is off: <strong>Pass signal</strong> (the usual bypass) or <strong>Mute</strong>, which lets nothing through. Use <strong>Mute</strong> for amps in parallel lanes: with one of them off, its lane goes silent instead of adding the raw guitar to the other;</li>
 <li><strong>Replace effect</strong> — swap the plugin for another one in the same slot.</li>
 </ul></li>
 </ul>
 <h3 id="mono-blocks">Mono blocks</h3>
 <p><strong>MONO</strong> under a block's name means that only one channel comes out of it: the plugin has a single output, or you chose <strong>Force mono</strong>. A stereo sound that reaches it is mono from there on. A plugin with two outputs that carry the same sound is not marked: the host can't know it.</p>
 <h3 id="undo-and-redo">Undo and redo</h3>
-<p><strong>⌘Z</strong> / <strong>⇧⌘Z</strong>, or the two arrows in the preset bar (hover them to see which change they act on), cover the changes to the chain: blocks added, removed, moved, replaced, renamed or bypassed, their IN/OUT, calibration, channel mode and MIDI switch, splits, lanes and lane mixers (the keys work with the lane mixer open too). A whole drag counts as one step.</p>
+<p><strong>⌘Z</strong> / <strong>⇧⌘Z</strong>, or the two arrows in the preset bar (hover them to see which change they act on), cover the changes to the chain: blocks added, removed, moved, replaced, renamed or bypassed, their IN/OUT, calibration, channel mode, MIDI switch and <strong>When off</strong>, splits, lanes, lane mixers and scenes (the keys work with the lane mixer open too). A whole drag counts as one step.</p>
 <ul>
 <li>A removed plugin is loaded again with the settings it had; the other plugins keep playing and are not reloaded.</li>
-<li><strong>Knobs inside a plugin are not covered</strong>: use the plugin's own undo, if it has one. A MIDI footswitch bypass is not a step either.</li>
+<li><strong>Knobs inside a plugin are not covered</strong>: use the plugin's own undo, if it has one. A MIDI footswitch bypass is not a step either, nor is choosing a scene.</li>
 <li>Loading a preset or <strong>New</strong> empties the history.</li>
 </ul>
 <h3 id="missing-plugins">Missing plugins</h3>
@@ -189,7 +189,7 @@
 <li><strong>Large dot</strong> (start of a split): click it for the <strong>number of lanes</strong> and <strong>Remove split</strong>; drag it to move the start.</li>
 <li><strong>Mixer icon</strong> (where the lanes join): click it for the <strong>lane mixer</strong>, right-click for <strong>Remove split</strong>; drag it to move the merge. The dot right after it opens another split.</li>
 <li>Dragging never deletes blocks: it stops before them. A menu item that removes blocks says how many. <strong>Remove split</strong> keeps one block per column: lane A's or, if empty, the next lane's.</li>
-<li><strong>Latency is aligned automatically</strong>: the lanes of each split stay sample-aligned even with plugins of different latency (no comb filtering).</li>
+<li><strong>Latency is aligned automatically</strong>: the lanes of each split stay sample-aligned even with plugins of different latency (no comb filtering). This includes NAM captures: many play a little late and don't say so, so the NAM Loader measures the delay when it loads them.</li>
 <li><strong>Lane mixer</strong>, for each lane: <strong>level</strong> (fader, drag up/down; <strong>double-click</strong> to type it, <strong>Alt + click</strong> = 0 dB), <strong>pan</strong>, <strong>mute</strong>, <strong>phase invert</strong>, <strong>stereo / mono</strong>, with meters. New lanes start in the centre, with the faders lowered (−6 dB with 2 lanes, −9.5 with 3, −12 with 4) so that opening a split doesn't change the volume. If you change the number of lanes before touching levels and pans, they follow; if you touched them, yours stay.</li>
 </ul>
 <h2 id="9-input-and-output">9. Input and output</h2>
@@ -297,8 +297,23 @@
 <li><strong>Unsaved changes</strong>: an asterisk after the name and a highlighted Save button. The settings inside the built-in blocks count too, except the Volume and Wah pedals, which you play. In an external plugin, turning a knob counts; loading a file or a preset inside it counts only if the plugin tells the host. Either way everything is saved with the preset. <strong>New</strong>, another preset, <strong>Import</strong> or a dropped preset first ask <strong>Save</strong> / <strong>Don't save</strong> / <strong>Cancel</strong>. Changing preset with a MIDI pedal does not ask, so that it never stops you while playing. Quitting does not ask either: the next launch finds everything as you left it, asterisk included.</li>
 <li><strong>Delete a preset</strong>: the bin in the list, after a confirmation. The file goes to the Trash of the Mac: to get it back, put it back from there. If it is the preset you are using, the chain stays as it is, with the asterisk, and Save asks for a name.</li>
 <li><strong>Open a preset file</strong>: drag a <code>.exorig</code> onto the window, or <strong>Import</strong> it.</li>
-<li><strong>Share a preset</strong> with a friend: <strong>Export…</strong> it and send the file. They need the same plugins installed; missing ones appear as red slots (see <a href="#missing-plugins">§6</a>).</li>
-<li>The last session is restored when you start the app.</li>
+<li><strong>Take a preset to REAPER</strong>: <strong>Export → REAPER Track Template…</strong>, then in REAPER insert it from <strong>Track → Insert track from template</strong>. You get one track per lane, joined by sends, with the same levels. Only external plugins go along, VST3 and Audio Units: built-in blocks are left out, and ExoRig lists them. A lane left without any of its blocks is muted, so it does not add the untreated signal to the others. A template with Audio Units works only in REAPER for Mac.</li>
+<li><strong>Take a preset to LUNA</strong>: open in LUNA the session where you want it, then <strong>Export → LUNA Session Tracks</strong>. ExoRig adds a track, a bus for each lane and one after them, with the same plugins, settings and levels; choose the input on the track. That track is stereo, and LUNA plays a mono recording on it 3 dB lower: add 3 dB to the track's trim, or an amp gets less gain than in ExoRig. One undo in LUNA removes everything. Only external plugins go along, UADx, VST3 and Audio Units: built-in blocks are left out, and ExoRig lists them. For UADx plugins ExoRig copies the knobs, one by one. A few have settings that no host can see: with <strong>Paradise Guitar Studio</strong> choose the amps and pedals again in LUNA, with <strong>Topline Vocal Tune</strong> the scale and notes. ExoRig tells you when it happens. The IN of the first plugin goes to the trim of its channel and the OUT of the last one to its fader. LUNA has no level between two plugins: those levels (calibration included) and the Mono setting of a block are not exported, and ExoRig lists them so that you can set them by hand. More than 8 plugins in a row, or a lane with pan, inverted phase or mono, add another bus. You can also do it from inside LUNA with the <strong>ExoRig panel</strong>, an Add On that lists your presets: turn on <strong>ExoRig menu → Allow the ExoRig Panel in LUNA</strong> (it is off at first, and only that panel can connect, from this computer), keep ExoRig open, choose a preset in the panel and click <strong>Build in session</strong>. What you are playing in ExoRig doesn't change. ExoRig talks to LUNA through its official developer kit, still in beta: an update of LUNA may break the export.</li>
+<li>With <a href="#scenes">scenes</a>, both exports take the one you are using.</li>
+<li><strong>Share a preset</strong> with a friend: <strong>Export → ExoRig Preset…</strong> and send the file. They need the same plugins installed; missing ones appear as red slots (see <a href="#missing-plugins">§6</a>).</li>
+<li><strong>The last session is restored when you start the app</strong>, also after a crash: ExoRig saves it by itself a few seconds after each change, without touching your presets. If a plugin doesn't tell the host that you moved its knobs, that change is saved with the next one, or when you quit. If ExoRig closes within 10 seconds of a start, the next one is empty and the session is kept as the preset <strong>Session not restored</strong>.</li>
+</ul>
+<h3 id="scenes">Scenes</h3>
+<p>Scenes are versions of the same preset, one press apart: for example clean, crunch and lead with two amps in parallel. All the plugins stay loaded, so the change is immediate and without clicks.</p>
+<ul>
+<li><strong>Eight scenes, always there</strong>: at the right of the preset bar there is a menu with the name of the scene, then the numbers <strong>1–8</strong>. You start on scene 1, which is what you hear. The numbers without a button around them are not used yet.</li>
+<li><strong>To make the second one, click 2, then change what you want.</strong> It starts as a copy of what you were hearing, and from there every change belongs to scene 2: scene 1 stays as it was.</li>
+<li><strong>What belongs to a scene</strong>: which blocks are on, the <strong>level</strong> and <strong>mute</strong> of each lane, and the <strong>level of the scene</strong> itself. Everything else is shared by all the scenes: the knobs of the plugins, IN and OUT of the blocks, pan, order. To change a plugin's knobs between scenes, use two copies of it and turn on one at a time.</li>
+<li><strong>To choose one</strong>: click its number, pick it by name in the menu, press <strong>1–8</strong> on the keyboard, or use a footswitch (<strong>Scene 1–8</strong>, <strong>Next scene</strong>, <strong>Previous scene</strong> in <a href="#15-midi-control">MIDI mappings</a>). Keys and footswitches choose only scenes already in use, so a wrong press never makes one.</li>
+<li><strong>The menu</strong> lists the scenes by name. Below, for the one you are on: its name, level (±12 dB), footswitch, <strong>Copy to</strong> another number (which keeps its own name) and <strong>Clear this scene</strong>, which frees its number. <strong>⌘Z</strong> takes back both. With the chain hidden only the menu is shown.</li>
+<li>What you change belongs to the scene you are on; <strong>Save</strong> keeps them all in the preset. Choosing a scene doesn't mark the preset as changed.</li>
+<li>A block turned on or off with its <strong>MIDI switch</strong> while you play doesn't change the scene: choose the scene again and it is as before.</li>
+<li>A preset opens on its first scene. A block that goes off stops at once, tail included: to let a reverb or delay ring over the change, leave it on in both scenes.</li>
 </ul>
 <h2 id="15-midi-control">15. MIDI control</h2>
 <p>Use a MIDI foot controller to switch presets and functions. Open <strong>MIDI mappings</strong> from the top bar.</p>
@@ -313,7 +328,7 @@
 </ul></li>
 <li>The last MIDI message received is always shown: handy to check your controller.</li>
 </ol>
-<p>Available actions (29): <strong>Next preset</strong>, <strong>Previous preset</strong>, <strong>Tuner on/off</strong>, <strong>Tuner mute</strong>, <strong>Metronome on/off</strong>, <strong>Tap tempo</strong>, <strong>Reset exercise</strong>, <strong>Gate on/off</strong>, <strong>Pitch on/off</strong>, <strong>Pitch up</strong>, <strong>Pitch down</strong>, <strong>Doubler on/off</strong>, <strong>Switch 1–12</strong> (blocks on/off), <strong>Input level pedal</strong>, <strong>Output level pedal</strong>, <strong>Volume block pedal</strong>, <strong>Wah block pedal</strong>, <strong>Wah block on/off</strong>.</p>
+<p>Available actions (39): <strong>Next preset</strong>, <strong>Previous preset</strong>, <strong>Scene 1–8</strong>, <strong>Next scene</strong>, <strong>Previous scene</strong>, <strong>Tuner on/off</strong>, <strong>Tuner mute</strong>, <strong>Metronome on/off</strong>, <strong>Tap tempo</strong>, <strong>Reset exercise</strong>, <strong>Gate on/off</strong>, <strong>Pitch on/off</strong>, <strong>Pitch up</strong>, <strong>Pitch down</strong>, <strong>Doubler on/off</strong>, <strong>Switch 1–12</strong> (blocks on/off), <strong>Input level pedal</strong>, <strong>Output level pedal</strong>, <strong>Volume block pedal</strong>, <strong>Wah block pedal</strong>, <strong>Wah block on/off</strong>.</p>
 <p><strong>Switches 1–12</strong> turn blocks on and off. Each block carries the number of its switch: a new block takes the first free one and keeps it when you move it, and deleting a block doesn't change the others. To choose another, or <strong>None</strong>, open the block's menu → <strong>MIDI switch</strong>; the list in <strong>MIDI mappings</strong> shows which block each switch controls now. Two blocks can share a switch: with one on and one off, each press swaps them. The numbers are saved with the preset, the footswitches you learned are not: learn them once and they work in every preset.</p>
 <p>The Volume and Wah actions act on <strong>all</strong> the Volume or Wah blocks in the chain together. If the Wah doesn't switch off with the pedal at the heel, your pedal doesn't go down to 0: calibrate it.</p>
 <p><strong>Calibrating an expression pedal.</strong> Many pedals don't send the whole range from 0 to 127, so the value never reaches its ends. After <strong>Learn</strong>, click <strong>Calibrate</strong> in the same row: bring the pedal to the heel and click <strong>Set heel</strong>, then to the toe and click <strong>Set toe</strong> (the button lights up when the pedal has moved far enough). The two values appear next to the assignment (e.g. <em>CC 11 · Ch 1 · 4–118</em>). It works for reversed pedals too. A new <strong>Learn</strong> goes back to 0–127. Each row has its own calibration: if the same pedal moves two things, calibrate both.</p>
@@ -378,6 +393,7 @@
 <tr><td><strong>F</strong></td><td>Focus on / off (only the plugin)</td></tr>
 <tr><td><strong>C</strong></td><td>Show / hide the chain</td></tr>
 <tr><td><strong>M</strong></td><td>Open / close the metronome screen</td></tr>
+<tr><td><strong>1</strong>–<strong>8</strong></td><td>Choose a <a href="#scenes">scene</a></td></tr>
 <tr><td><strong>R</strong></td><td>Reset the exercise (on the metronome screen)</td></tr>
 <tr><td><strong>Esc</strong></td><td>Close the tuner or the metronome screen, or leave Focus</td></tr>
 <tr><td><strong>Space</strong></td><td>Start / stop the metronome</td></tr>
@@ -417,9 +433,9 @@ Set the IN routing to <strong>Mono from Left</strong> (or Mono from Right if the
 <p><strong>Crackles, clicks, dropouts</strong><br>
 Increase the buffer size in Audio &amp; MIDI (128 → 256). Hover the CPU box: it shows CPU load, dropouts and skipped blocks. Heavy plugins (some amp sims at high quality settings) may need a larger buffer.</p>
 <p><strong>Too much latency (the sound feels late)</strong><br>
-Lower the buffer size. Hover the CPU box to see the total chain latency: some plugins add latency (lookahead, high-quality modes).</p>
+If you use a NAM capture, look at the line under its name in the NAM Loader: some captures have a delay inside, in a few packs 20–40 ms. ExoRig can align the other lanes to it, not remove it: choose another capture. Otherwise, lower the buffer size. Hover the CPU box to see the total chain latency: some plugins add latency (lookahead, high-quality modes).</p>
 <p><strong>A plugin doesn't appear in the list</strong><br>
-Click <strong>Scan</strong> in the plugin browser. If it's red, it failed to load: try the other format (VST3 / AU) or <strong>Add file…</strong>. Only 64-bit Apple Silicon (or universal) plugins work.</p>
+Click <strong>Scan</strong> in the plugin browser. If it's red, it failed to load: try the other format (VST3 / AU) or <strong>Add file…</strong>. On Apple Silicon only 64-bit Apple Silicon (or universal) plugins work, on an Intel Mac only 64-bit Intel (or universal) ones.</p>
 <p><strong>A plugin's window looks wrong or tiny</strong><br>
 Try the panel's "⋯" → <strong>View → Natural size</strong>, or <strong>Open in window</strong>.</p>
 <p><strong>Too loud / too quiet when switching presets</strong><br>
@@ -443,7 +459,7 @@ See <a href="#exorig-cant-be-opened--apple-could-not-verify">§2</a>.</p>
 </ul>
 <h2 id="22-known-limitations">22. Known limitations</h2>
 <ul>
-<li>Mac with Apple Silicon only; no Windows version yet.</li>
+<li>Mac only, no Windows version yet; the one for Intel Macs is a test version.</li>
 <li>VST3 and Audio Unit plugins only.</li>
 <li>Beta software: back up your presets.</li>
 </ul>
@@ -461,6 +477,7 @@ See <a href="#exorig-cant-be-opened--apple-could-not-verify">§2</a>.</p>
 <li><strong>Haas effect</strong> — a short delay on one side that makes the sound wider in stereo.</li>
 <li><strong>Phase invert</strong> — flips the waveform; fixes thin, hollow sound when two similar signals are mixed.</li>
 <li><strong>Lane</strong> — one of the 2 to 4 parallel paths (A to D) of a split.</li>
+<li><strong>Scene</strong> — a version of a preset: which blocks are on and the lane levels.</li>
 <li><strong>Split / Merge</strong> — where the chain divides into lanes and where they join again.</li>
 <li><strong>Program Change (PC)</strong> — a MIDI message used to recall presets.</li>
 <li><strong>CC</strong> — MIDI Control Change, sent by switches and expression pedals.</li>

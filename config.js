@@ -4,7 +4,12 @@ window.SITE = {
   tagline: "The boring stuff that makes your virtual rig actually work.",
   kofi: "https://ko-fi.com/mattiapanciroli",
   issuesUrl: "https://github.com/ExoRig/exorig.github.io/issues",
-  sha256: "86743a8ad20ad768631f759782edacf9fd31fd8c4a78f3f1bd9dbdae9777540b",         // of the zip, printed by scripts/package_beta.sh
-  virusTotalUrl: "https://www.virustotal.com/gui/file/86743a8ad20ad768631f759782edacf9fd31fd8c4a78f3f1bd9dbdae9777540b",  // report of the same zip
-  downloadUrl: "https://github.com/ExoRig/exorig.github.io/releases/download/v0.93/ExoRig-0.93.zip"     // empty: the download buttons say "Coming soon"
+  // Of the zips, printed by scripts/package_beta.sh. virusTotalUrl: report of the same zip
+  sha256: "2c0c691ce89ca57c5eeb8d30eae5ab3db041ffe951239ae7a5ed3eb94e33ebea",
+  virusTotalUrl: "https://www.virustotal.com/gui/file/2c0c691ce89ca57c5eeb8d30eae5ab3db041ffe951239ae7a5ed3eb94e33ebea",
+  downloadUrl: "https://github.com/ExoRig/exorig.github.io/releases/download/v0.94/ExoRig-0.94.zip",     // empty: the download button says "Coming soon"
+  // Mac Intel
+  sha256Intel: "f6b1cbe573703a840e228c002d67e859162eea0ba799090dbf202920457f6abc",
+  virusTotalUrlIntel: "https://www.virustotal.com/gui/file/f6b1cbe573703a840e228c002d67e859162eea0ba799090dbf202920457f6abc",
+  downloadUrlIntel: "https://github.com/ExoRig/exorig.github.io/releases/download/v0.94/ExoRig-0.94-Intel.zip"
 };
