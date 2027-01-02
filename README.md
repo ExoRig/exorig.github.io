@@ -1,6 +1,6 @@
 # ExoRig
 
-A free guitar rig host for Mac (Apple Silicon with macOS 13 or later; test version for Intel with macOS 12 or later), made by Mattia Panciroli.
+A free guitar rig host for Mac (Apple Silicon with macOS 13 or later; test version for Intel with macOS 12 or later) and Windows (test version, 10 or 11), made by Mattia Panciroli.
 
 **Website and manual:** https://exorig.github.io
 
